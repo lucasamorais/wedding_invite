@@ -1,0 +1,130 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Casamento - Lucas e Emanuely</title>
+    
+    <!-- Link para a folha de estilos (CSS) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Ícones (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fontes do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Pinyon+Script&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 1. O Envelope (Página Inicial) -->
+    <section id="envelope-screen" class="screen">
+        <!-- Detalhes florais (Topo) -->
+        <div class="floral-decoration top">
+            <img src="flor1.png" alt="Decoração Floral Topo" class="floral-img">
+        </div>
+
+        <!-- O Lacre de Cera (Botão para abrir) -->
+        <div class="seal-container" onclick="openEnvelope()">
+            <div class="wax-seal">
+                <!-- SVG para o texto curvo "clique para abrir" -->
+                <svg viewBox="0 0 200 200">
+                    <defs>
+                        <path id="circlePath" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" />
+                    </defs>
+                    <circle cx="100" cy="100" r="40" fill="#fdfbf7" class="seal-center" />
+                    <text fill="#fdfbf7" font-size="22" font-family="Montserrat" letter-spacing="2">
+                        <textPath href="#circlePath" startOffset="50%" text-anchor="middle">
+                            clique para abrir
+                        </textPath>
+                    </text>
+                    <!-- Ícone de flor ou monograma no centro do lacre -->
+                    <foreignObject x="75" y="75" width="50" height="50">
+                        <div class="seal-icon">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                    </foreignObject>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Detalhes florais (Base) -->
+        <div class="floral-decoration bottom">
+            <img src="flor2.png" alt="Decoração Floral Base" class="floral-img">
+        </div>
+    </section>
+
+    <!-- 2. O Convite (Cartão) -->
+    <section id="card-screen" class="screen hidden">
+        <div class="paper-texture"></div>
+        
+        <!-- Flor central transparente (background) -->
+        <img src="flor2.png" class="center-flower-bg" alt="">
+
+        <div class="card-content">
+            
+            <div class="verse-container">
+                <p class="verse-text">
+                    "Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do Senhor fez isso, e o Santo de Israel o criou."
+                </p>
+                <p class="verse-ref">Isaías 41:20</p>
+            </div>
+
+            <h1 class="couple-names">
+                Lucas <br>
+                <span class="connector">&</span> <br>
+                Emanuely
+            </h1>
+
+            <div class="scroll-indicator">
+                <p>Deslize para ver mais</p>
+                <i class="fa-solid fa-chevron-down bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Informações e Links -->
+    <section id="info-screen" class="screen">
+        <div class="info-content">
+            <h2 class="section-title">Informações Importantes</h2>
+            
+            <div class="links-container">
+                <!-- Confirmação de Presença -->
+                <a href="#" class="info-link" target="_blank">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span>Confirme sua presença</span>
+                </a>
+
+                <!-- Localização -->
+                <a href="#" class="info-link" target="_blank">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <span>Local</span>
+                </a>
+
+                <!-- Lista de Presentes -->
+                <a href="#" class="info-link" target="_blank">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <span>Lista de presentes</span>
+                </a>
+
+                <!-- Manual dos Convidados -->
+                <a href="#" class="info-link" target="_blank">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-book-open"></i> <!-- Ou fa-book -->
+                    </div>
+                    <span>Manual dos convidados</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

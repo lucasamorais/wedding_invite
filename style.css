@@ -1,0 +1,293 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+    scroll-behavior: smooth;
+}
+
+/* Cores e Variáveis */
+:root {
+    --envelope-green: #1a3c28; /* Verde Escuro do Envelope */
+    --card-bg: #5b764c;        /* Novo Verde Moss (Solicitado) */
+    --text-gold: #c5a059;      /* Dourado para detalhes */
+    --text-dark: #fdfbf7;      /* Texto claro (creme) para contraste com fundo verde */
+    --seal-color: #f0ebe0;     /* Cor do lacre */
+}
+
+/* Telas (Sections) */
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: all 1s ease-in-out;
+}
+
+/* 1. Estilos do Envelope */
+#envelope-screen {
+    background-color: var(--envelope-green);
+    z-index: 10;
+    position: fixed; /* Fixado no topo inicialmente */
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Decorações Florais */
+.floral-decoration {
+    position: absolute;
+    width: 100%;
+    /* Removido altura fixa para se adaptar a imagem */
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+}
+
+.floral-img {
+    max-width: 100%;
+    max-height: 25vh; /* Limita a altura para não cobrir tudo */
+    object-fit: contain;
+}
+
+.floral-decoration.top {
+    top: 0;
+    /* Remover rotate se a imagem já estiver orientada corretamente, 
+       mas se for a mesma imagem rodada: */
+    /* transform: rotate(180deg); -> Depende da imagem. Vou assumir normal */
+}
+
+.floral-decoration.bottom {
+    bottom: 0;
+}
+
+/* Lacre de Cera */
+.seal-container {
+    cursor: pointer;
+    z-index: 20;
+    transition: transform 0.3s ease;
+}
+
+.seal-container:hover {
+    transform: scale(1.05);
+}
+
+.wax-seal {
+    width: 200px;
+    height: 200px;
+    position: relative;
+}
+
+.seal-center {
+    fill: var(--seal-color);
+    filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.3));
+}
+
+.seal-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: var(--envelope-green);
+    font-size: 24px;
+}
+
+/* Animação de Abertura */
+body.envelope-open #envelope-screen {
+    transform: translateY(-100%); /* Desliza o envelope para cima */
+    opacity: 0;
+    pointer-events: none; /* Permite clicar no conteúdo abaixo após abrir */
+}
+
+/* 2. Estilos do Cartão (Convite) */
+#card-screen {
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    padding: 20px;
+    text-align: center;
+    opacity: 0; /* Começa invisível */
+    transform: translateY(50px);
+    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s; /* Delay para esperar o envelope */
+}
+
+/* Classe ativada via JS para mostrar o cartão */
+body.envelope-open #card-screen {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Textura de Papel (Simulada com CSS noise ou imagem) */
+.paper-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card-content {
+    z-index: 1;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.verse-text {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #e0e0e0; /* Texto mais claro */
+}
+
+.verse-ref {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ccc;
+}
+
+.couple-names {
+    font-family: 'Cinzel', serif; /* Fonte Serifada Elegante */
+    font-size: 3.5rem; 
+    color: #fdfbf7; /* Cor clara */
+    line-height: 1.2;
+    margin: 40px 0;
+    text-transform: uppercase; /* Caixa alta conforme exemplo */
+    letter-spacing: 5px; /* Espaçamento entre letras */
+}
+
+.connector {
+    font-size: 2.5rem;
+    font-family: 'Pinyon Script', cursive; /* Fonte Script Delicada */
+    color: #fdfbf7;
+    text-transform: none; /* "e" minúsculo */
+    vertical-align: middle;
+    letter-spacing: 0;
+}
+
+/* Flor central transparente (background da pg 2) */
+.center-flower-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%; /* Ajuste conforme tamanho da imagem */
+    max-width: 400px;
+    opacity: 0.2; /* Bem transparente/marca d'água */
+    z-index: 0;
+    pointer-events: none;
+}
+
+.scroll-indicator {
+    margin-top: 50px;
+    color: #ccc;
+    font-size: 0.9rem;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+}
+
+.scroll-indicator i {
+    margin-top: 10px;
+    display: block;
+}
+
+/* 3. Estilos da Página de Informações */
+#info-screen {
+    background-color: var(--card-bg); /* Fundo verde moss conforme solicitado */
+    color: #fff;
+    padding: 40px 20px;
+}
+
+.info-content {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+.info-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.info-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    transform: translateX(10px);
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #3e6b50; /* Um tom mais claro de verde */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Animação Bounce para a seta */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 768px) {
+    .couple-names {
+        font-size: 3rem;
+    }
+    
+    .wax-seal {
+        width: 150px;
+        height: 150px;
+    }
+
+    .floral-decoration {
+        height: 100px;
+    }
+}
